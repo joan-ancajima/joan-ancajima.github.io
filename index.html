@@ -1,12 +1,639 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Joan Ancajima | Data Engineer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joan Ancajima | Senior Data Engineer</title>
+
+<style>
+:root {
+    --background: #0b1120;
+    --surface: #111b2e;
+    --border: #233149;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 28px;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    background: rgba(11,17,32,.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 21px;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    padding: 110px 0 85px;
+    background: radial-gradient(
+        ellipse at top right,
+        #142d46 0%, transparent 65%
+    );
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    letter-spacing: -3px;
+    line-height: 1.1;
+    margin: 18px 0;
+}
+
+.hero h2 {
+    font-size: clamp(22px, 4vw, 34px);
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0;
+}
+
+.hero p {
+    max-width: 720px;
+    font-size: 18px;
+    color: var(--muted);
+    margin: 24px 0 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.button.primary {
+    background: var(--accent);
+    color: #0b1120;
+    border-color: var(--accent);
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.stat {
+    padding: 28px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 30px;
+    color: var(--accent);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+section {
+    padding: 70px 0;
+    scroll-margin-top: 70px;
+}
+
+.section-title {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin: 10px 0 24px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 760px;
+    margin-bottom: 32px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    transition: .25s;
+}
+
+.card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.category {
+    color: var(--accent);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.tag {
+    background: #17273e;
+    color: #bae6fd;
+    border: 1px solid #29405c;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+.timeline {
+    border-left: 2px solid var(--border);
+    padding-left: 30px;
+}
+
+.job {
+    position: relative;
+    margin-bottom: 36px;
+}
+
+.job::before {
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 10px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.job h3 {
+    margin-bottom: 4px;
+}
+
+.job p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .nav-links {
+        gap: 14px;
+        font-size: 13px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Joan Paul Ancajima</h1>
-    <h2>Senior Data Engineer</h2>
-    <p>Portafolio profesional</p>
+
+<nav>
+    <div class="container">
+        <div class="nav-content">
+            <a class="logo" href="#">JA.</a>
+            <div class="nav-links">
+                <a href="#about">Perfil</a>
+                <a href="#projects">Proyectos</a>
+                <a href="#experience">Experiencia</a>
+                <a href="#skills">Tecnologías</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="container">
+        <div class="eyebrow">
+            Data Engineering · Cloud · Analytics
+        </div>
+
+        <h1>Joan Paul<br>Ancajima Banderas.</h1>
+
+        <h2>Senior Data Engineer</h2>
+
+        <p>
+            Especializado en ingeniería de datos,
+            plataformas cloud y modernización de
+            soluciones empresariales. Transformo
+            datos complejos en soluciones escalables
+            que generan valor para el negocio.
+        </p>
+
+        <div class="buttons">
+            <a class="button primary" href="#projects">
+                Explorar proyectos
+            </a>
+            <a class="button"
+               href="https://github.com/joan-ancajima"
+               target="_blank" rel="noopener">
+                GitHub ↗
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="stats">
+        <div class="stat">
+            <strong>9+</strong>
+            <span>Años en tecnología</span>
+        </div>
+        <div class="stat">
+            <strong>Azure & GCP</strong>
+            <span>Plataformas cloud</span>
+        </div>
+        <div class="stat">
+            <strong>Data & AI</strong>
+            <span>Enfoque profesional</span>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="eyebrow">01 / Perfil</div>
+        <h2 class="section-title">Sobre mí</h2>
+
+        <p class="section-description">
+            Ingeniero Industrial de la Universidad
+            Nacional Mayor de San Marcos, con experiencia
+            en proyectos tecnológicos de los sectores
+            bancario, aeronáutico, retail y seguros.
+        </p>
+
+        <p class="section-description">
+            Mi especialización comprende el desarrollo
+            de pipelines ETL/ELT, procesamiento distribuido,
+            arquitecturas Lakehouse, modelado de datos,
+            modernización de plataformas cloud y
+            automatización de procesos.
+        </p>
+    </section>
+
+    <section id="projects">
+        <div class="eyebrow">02 / Portafolio</div>
+
+        <h2 class="section-title">
+            Proyectos profesionales
+        </h2>
+
+        <p class="section-description">
+            Selección de proyectos empresariales en los
+            que he participado durante mi trayectoria
+            profesional.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <div class="category">
+                    Aviación · Supply Chain
+                </div>
+
+                <h3>LATAM Airlines</h3>
+
+                <p>
+                    Desarrollo y modernización de soluciones
+                    de ingeniería de datos para procesos
+                    relacionados con la cadena de suministro.
+                </p>
+
+                <p>
+                    Implementación de pipelines, transformación
+                    de información y gestión de plataformas
+                    analíticas en entornos cloud.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Databricks</span>
+                    <span class="tag">BigQuery</span>
+                    <span class="tag">Dataform</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="category">
+                    Banca · Modernización
+                </div>
+
+                <h3>Banco de Crédito del Perú</h3>
+
+                <p>
+                    Modernización de procesos de datos
+                    asociados al riesgo crediticio mediante
+                    la migración hacia plataformas cloud.
+                </p>
+
+                <p>
+                    Desarrollo de procesos distribuidos,
+                    transformación de datos, reconciliación
+                    y validación de resultados.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Azure</span>
+                    <span class="tag">Databricks</span>
+                    <span class="tag">PySpark</span>
+                    <span class="tag">ADF</span>
+                    <span class="tag">SQL</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="category">
+                    Retail · Analytics
+                </div>
+
+                <h3>Farmacias Peruanas</h3>
+
+                <p>
+                    Desarrollo de soluciones de ingeniería
+                    de datos y analítica sobre Google Cloud,
+                    orientadas al procesamiento y explotación
+                    de información empresarial.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">GCP</span>
+                    <span class="tag">BigQuery</span>
+                    <span class="tag">Dataproc</span>
+                    <span class="tag">Power BI</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="category">
+                    Seguros · Data Integration
+                </div>
+
+                <h3>APESEG</h3>
+
+                <p>
+                    Desarrollo de soluciones de integración,
+                    transformación y visualización de datos
+                    para procesos analíticos del sector
+                    asegurador.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Azure</span>
+                    <span class="tag">SQL Server</span>
+                    <span class="tag">Power BI</span>
+                    <span class="tag">ETL</span>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="section-description"
+           style="font-size:13px;margin-top:25px;">
+            Las descripciones corresponden a experiencia
+            profesional. Por motivos de confidencialidad,
+            no se publican códigos fuente, datos ni
+            documentación interna de los clientes.
+        </p>
+    </section>
+
+    <section id="experience">
+
+        <div class="eyebrow">03 / Trayectoria</div>
+
+        <h2 class="section-title">
+            Experiencia profesional
+        </h2>
+
+        <div class="timeline">
+
+            <div class="job">
+                <h3>Thoughtworks</h3>
+                <div class="category">Data Engineering</div>
+                <p>
+                    Ingeniería de datos, plataformas cloud
+                    y soluciones analíticas para el sector
+                    aeronáutico.
+                </p>
+            </div>
+
+            <div class="job">
+                <h3>Indra</h3>
+                <div class="category">Data Engineering</div>
+                <p>
+                    Modernización de procesos de datos
+                    y migración hacia Azure Databricks
+                    para el sector bancario.
+                </p>
+            </div>
+
+            <div class="job">
+                <h3>Experis</h3>
+                <div class="category">Data Engineering</div>
+                <p>
+                    Procesamiento de datos y soluciones
+                    analíticas sobre Google Cloud.
+                </p>
+            </div>
+
+            <div class="job">
+                <h3>G&S</h3>
+                <div class="category">Data & Analytics</div>
+                <p>
+                    Integración de información y
+                    soluciones de inteligencia de negocios.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="skills">
+
+        <div class="eyebrow">04 / Especialización</div>
+
+        <h2 class="section-title">Stack tecnológico</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Cloud Platforms</h3>
+                <div class="tags">
+                    <span class="tag">Microsoft Azure</span>
+                    <span class="tag">Google Cloud</span>
+                    <span class="tag">Databricks</span>
+                    <span class="tag">BigQuery</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Data Engineering</h3>
+                <div class="tags">
+                    <span class="tag">Apache Spark</span>
+                    <span class="tag">PySpark</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Data Factory</span>
+                    <span class="tag">Dataform</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Data Architecture</h3>
+                <div class="tags">
+                    <span class="tag">Delta Lake</span>
+                    <span class="tag">Lakehouse</span>
+                    <span class="tag">Unity Catalog</span>
+                    <span class="tag">Medallion Architecture</span>
+                    <span class="tag">Data Modeling</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Engineering Practices</h3>
+                <div class="tags">
+                    <span class="tag">Git</span>
+                    <span class="tag">CI/CD</span>
+                    <span class="tag">Data Quality</span>
+                    <span class="tag">ETL/ELT</span>
+                    <span class="tag">AI-Assisted Development</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="education">
+        <div class="eyebrow">05 / Formación</div>
+        <h2 class="section-title">Educación</h2>
+
+        <div class="card">
+            <h3>Ingeniería Industrial</h3>
+            <p>Universidad Nacional Mayor de San Marcos</p>
+            <div class="category">Lima, Perú</div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Joan Paul Ancajima Banderas · Senior Data Engineer
+    <br>
+    Lima, Perú
+</footer>
+
 </body>
 </html>
